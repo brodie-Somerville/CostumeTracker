@@ -1,7 +1,8 @@
-# Suivi des costumes — Chansons
+# Suivi costumes DLD — tous spectacles
 
 Application Web autonome (un seul fichier `index.html`) pour suivre les costumes
-du spectacle **Chansons** de Daniel Léveillé Danse, par étiquettes QR.
+de **tous les spectacles** de Daniel Léveillé Danse (DLD), par étiquettes QR.
+Une seule application : on choisit le spectacle dans **Réglages**.
 
 Chaque article (vêtement, chaussures, accessoire) porte un identifiant unique
 du type `C-001`. L'application relie les articles aux interprètes et aux
@@ -12,8 +13,10 @@ manquant, à laver ou à réparer.
 ## Contenu du dépôt
 
 - `index.html` — l'application complète : données des costumes intégrées
-  (89 articles), lecteur QR jsQR intégré au fichier, photos des articles.
-  Aucune dépendance externe.
+  par spectacle, lecteur QR jsQR intégré au fichier, photos des articles,
+  logo DLD intégré.
+- `manifest.webmanifest` + `icon.svg` — nom « Suivi costumes DLD » et icône
+  DLD pour l'écran d'accueil (thème ardoise #263238).
 - `README.md` — ce fichier.
 - `LICENSE-jsQR.txt` — licence du lecteur QR jsQR, intégré à `index.html`.
 
@@ -94,3 +97,40 @@ La lecture des codes QR utilise **jsQR** (Copyright © Cosmo Wolfe et
 contributeurs, https://github.com/cozmo/jsQR), intégré directement dans
 `index.html` et distribué sous licence Apache 2.0 — voir
 `LICENSE-jsQR.txt`.
+
+## Plusieurs spectacles dans une seule application
+
+- **Réglages → Spectacle** : le choix est mémorisé sur le téléphone. Tableau,
+  À traiter, points de contrôle et export CSV sont propres au spectacle choisi.
+- **Identifiants uniques par spectacle** : Chansons garde ses étiquettes
+  `C-###` déjà imprimées. Chaque nouveau spectacle reçoit son préfixe
+  (ex. `TAT-001` pour Tête à Tête), donc un code QR ne peut jamais désigner
+  deux articles. Si on scanne un article d'un autre spectacle, l'application
+  le signale et n'enregistre pas le scan.
+- **Points de contrôle par spectacle** : Pré-show, un point « prête » par
+  segment du spectacle, Post-show. Les interprètes en tenue unique
+  (musiciens) ne sont contrôlés qu'en Pré-show et Post-show.
+- **Scans séparés** par spectacle, date et point de contrôle, dans le
+  navigateur du téléphone. Les anciens scans Chansons sont migrés
+  automatiquement.
+
+### Ajouter un spectacle
+
+Deux voies :
+
+1. **Via Giuseppe (recommandé)** : envoyer le classeur du spectacle
+   (articles, tenues, distribution, segments) et les photos. Il régénère
+   l'application et les étiquettes avec le nouveau préfixe, puis pousse la
+   mise à jour sur GitHub.
+2. **Import JSON dans l'application** : Réglages → « Modèle JSON » pour le
+   format, remplir, puis « Importer un spectacle (JSON) ». Le spectacle
+   importé vit dans le navigateur du téléphone (à refaire sur chaque
+   appareil) et ses identifiants ne doivent pas entrer en collision avec
+   ceux des autres spectacles — l'import refuse les doublons.
+
+## Logo et icône
+
+Logo officiel DLD (blanc sur noir, tiré du site dldanse.com) en en-tête de
+l'application et comme icône d'écran d'accueil. Sur iPhone, « Sur l'écran
+d'accueil » utilise l'icône DLD intégrée; sur Android, le manifeste fournit
+le nom « Suivi costumes DLD » et l'icône.
